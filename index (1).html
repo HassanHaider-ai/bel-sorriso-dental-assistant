@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bel Sorriso — Clinic Dashboard</title>
+<style>
+:root{--bg:#0b1120;--panel:#111c30;--card:#17243a;--line:#263650;--text:#edf3ff;--muted:#8ea1bd;--blue:#4f8cff;--cyan:#45c5dc;--green:#36c995;--red:#ff6b78;--amber:#f4b860;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#172d50 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#0d1729;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3478ef,#32b8d0);display:grid;place-items:center;font-size:19px;font-weight:800}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:1px}.nav-label{color:#637795;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#9eb0ca;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1b2b45;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border:1px solid var(--line);background:#111e32;border-radius:13px;padding:13px}.side-bottom b{display:block;font-size:12px}.side-bottom small{color:var(--muted);font-size:11px}.main{padding:28px clamp(18px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{font-size:10px;color:#7187a8;letter-spacing:1.5px;font-weight:700}.top h1{font-size:25px;margin:4px 0 0;letter-spacing:-.5px}.top-right{display:flex;align-items:center;gap:10px}.status{display:flex;align-items:center;gap:7px;color:#9fb5cf;background:#13243a;border:1px solid #29415e;border-radius:30px;padding:7px 11px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #36c99588}.btn{border:1px solid var(--line);background:#17263e;color:#dbe7fa;border-radius:9px;padding:9px 12px;font-size:12px}.btn:hover{border-color:#5278ad}.btn.primary{background:#2868d7;border-color:#397de9;color:white}.btn:disabled{opacity:.55;cursor:wait}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric{background:linear-gradient(145deg,#17263e,#121e32);border:1px solid var(--line);border-radius:14px;padding:17px;min-height:124px}.metric-head{display:flex;justify-content:space-between;align-items:center;color:#9aacc5;font-size:12px}.metric-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#233b5c;color:#8db8ff;font-size:16px}.metric strong{display:block;font-size:29px;letter-spacing:-1px;margin:9px 0 0}.metric small{color:#8194af;font-size:11px}.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:12px}.section-head h2{font-size:15px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.panel{background:#111d31;border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head b{font-size:13px}.panel-body{padding:4px 16px 12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#7288a8;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;padding:12px 9px;border-bottom:1px solid #22324a}td{padding:13px 9px;border-bottom:1px solid #1d2b40;color:#cbd7e8;font-size:12px}tr:last-child td{border-bottom:0}.patient{display:flex;align-items:center;gap:9px}.avatar{width:29px;height:29px;border-radius:9px;background:#243d60;color:#b8d1ff;display:grid;place-items:center;font-size:11px;font-weight:700}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:650}.pill.green{color:#71e2b7;background:#153b37}.pill.red{color:#ff9ca5;background:#47252e}.pill.amber{color:#ffd18b;background:#45351f}.pill.blue{color:#9fc3ff;background:#1b3458}.pill.gray{color:#b3c0d1;background:#283548}.case{padding:13px 0;border-bottom:1px solid #223149;display:flex;gap:10px;align-items:flex-start}.case:last-child{border:0}.case-mark{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:#442831;color:#ff9da6}.case b{display:block;font-size:12px}.case small{color:var(--muted);font-size:11px}.empty{padding:28px 10px;text-align:center;color:#8295b1;font-size:12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{background:#0c1729;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;min-width:190px;outline:none}.search:focus{border-color:#5287dc}.page{display:none}.page.active{display:block}.notice{padding:11px 13px;border:1px solid #28456b;background:#122945;border-radius:10px;color:#a9c9f5;font-size:11px;margin-bottom:16px}.notice.error{border-color:#6b3440;background:#351f2a;color:#ffb5bd}.notice.ok{border-color:#245a4a;background:#14352e;color:#91e8c7}.modal-back{display:none;position:fixed;inset:0;background:#020611bb;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{width:min(520px,100%);background:#142137;border:1px solid #344967;border-radius:16px;padding:22px;box-shadow:0 20px 80px #0009}.modal h3{margin:0 0 5px}.modal p{margin:0 0 17px;color:var(--muted);font-size:12px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:11px;color:#a9bad1}.field input{width:100%;background:#0b1729;border:1px solid #30435e;border-radius:9px;padding:11px;color:white;outline:none}.field input:focus{border-color:var(--blue)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:20px;right:20px;background:#1b2c45;border:1px solid #385475;border-radius:10px;padding:12px 16px;color:#dceaff;display:none;z-index:10;max-width:360px}.toast.show{display:block}.subtle{font-size:11px;color:#7f93af}.mobile-menu{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 3px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav button .ico{display:none}.main{padding:20px 14px}.top{align-items:flex-start}.top h1{font-size:21px}.status{display:none}.grid{gap:9px}.metric{padding:13px;min-height:110px}.metric strong{font-size:25px}.search{min-width:130px;flex:1}.top-right{gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div><div><strong>Bel Sorriso</strong><small>BEL SORRISO DENTAL STUDIO</small></div></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
+    <button data-page="appointments"><span class="ico">▦</span>Appointments</button>
+    <button data-page="patients"><span class="ico">♙</span>Patients</button>
+    <button data-page="attention"><span class="ico">⚑</span>Staff Attention</button>
+    <button data-page="followups"><span class="ico">✉</span>Follow-ups</button>
+    <button data-page="conversations"><span class="ico">☷</span>Conversations</button>
+  </nav></div>
+  <div class="side-bottom"><b>Clinic workspace</b><small>Secure staff access · Bel Sorriso</small></div>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow">BEL SORRISO DENTAL STUDIO · ADMIN PANEL</div><h1 id="pageTitle">Overview</h1></div><div class="top-right"><div class="status"><span class="dot"></span><span id="connectionText">Not connected</span></div><button class="btn" id="settingsBtn">⚙ Connect</button><button class="btn primary" id="refreshBtn">↻ Refresh</button></div></header>
+  <div id="banner" class="notice">Preview mode. Connect your Make.com Dashboard API scenario to load live clinic data.</div>
+  <section class="page active" id="page-overview">
+    <div class="grid">
+      <div class="metric"><div class="metric-head"><span>Today's Appointments</span><span class="metric-icon">▦</span></div><strong id="mAppointments">—</strong><small>Scheduled for today</small></div>
+      <div class="metric"><div class="metric-head"><span>Urgent Cases</span><span class="metric-icon" style="color:#ff9da6;background:#422832">⚑</span></div><strong id="mUrgent">—</strong><small>Require staff attention</small></div>
+      <div class="metric"><div class="metric-head"><span>Pending Staff Cases</span><span class="metric-icon" style="color:#c3aaff;background:#332b50">♙</span></div><strong id="mPending">—</strong><small>Awaiting manual handling</small></div>
+      <div class="metric"><div class="metric-head"><span>Follow-ups Due</span><span class="metric-icon" style="color:#70e3b9;background:#173c39">✉</span></div><strong id="mFollowups">—</strong><small>Eligible reminder tasks</small></div>
+    </div>
+    <div class="two section">
+      <div class="panel"><div class="panel-head"><b>Today's Appointments</b><span class="subtle">From Google Calendar / Sheets</span></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Time</th><th>Service</th><th>Status</th></tr></thead><tbody id="overviewAppointments"><tr><td colspan="4" class="empty">Connect the Make API to display appointments.</td></tr></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><b>Staff Attention Required</b><span class="pill red" id="urgentCount">0 urgent</span></div><div class="panel-body" id="overviewCases"><div class="empty">No live case data loaded.</div></div></div>
+    </div>
+    <div class="section panel"><div class="panel-head"><b>Upcoming Appointments</b><span class="subtle">Next scheduled visits</span></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date &amp; time</th><th>Service</th><th>Status</th></tr></thead><tbody id="upcomingTable"><tr><td colspan="4" class="empty">No data loaded.</td></tr></tbody></table></div></div>
+  </section>
+  <section class="page" id="page-appointments"><div class="panel"><div class="panel-head"><b>Appointments</b><div class="toolbar"><input class="search" id="appointmentSearch" placeholder="Search patient or service…"></div></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date &amp; time</th><th>Service</th><th>Doctor</th><th>Status</th><th>Phone and email</th><th>Attendance</th></tr></thead><tbody id="appointmentsTable"><tr><td colspan="5" class="empty">Connect the Make API to load appointments.</td></tr></tbody></table></div></div></section>
+  <section class="page" id="page-patients"><div class="panel"><div class="panel-head"><b>Patient Records</b><input class="search" id="patientSearch" placeholder="Search patient…"></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Contact</th><th>Current case</th><th>Follow-up consent</th><th>Opt-out</th></tr></thead><tbody id="patientsTable"><tr><td colspan="5" class="empty">Connect the Make API to load patient records.</td></tr></tbody></table></div></div></section>
+  <section class="page" id="page-attention"><div class="panel"><div class="panel-head"><b>Staff Attention Queue</b><span class="subtle">Urgent concerns and manual handoffs</span></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Reason</th><th>Urgency</th><th>Created</th><th>Status</th><th>Action</th></tr></thead><tbody id="attentionTable"><tr><td colspan="6" class="empty">No live cases loaded.</td></tr></tbody></table></div></div></section>
+  <section class="page" id="page-followups"><div class="panel"><div class="panel-head"><b>Follow-up Management</b><span class="subtle">Consent-aware reminder tasks</span></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Due date</th><th>Attempts</th><th>Last sent</th><th>Status</th><th>Consent</th></tr></thead><tbody id="followupsTable"><tr><td colspan="6" class="empty">No follow-up data loaded.</td></tr></tbody></table></div></div></section>
+  <section class="page" id="page-conversations"><div class="panel"><div class="panel-head"><b>Conversation History</b><input class="search" id="conversationSearch" placeholder="Search messages…"></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Patient</th><th>Direction</th><th>Intent</th><th>Message</th></tr></thead><tbody id="conversationsTable"><tr><td colspan="5" class="empty">Connect the Make API to load conversation history.</td></tr></tbody></table></div></section>
+  <div class="subtle" style="margin-top:20px">Bel Sorriso · Patient information is confidential. Use only authorized clinic access.</div>
+</main></div>
+<div class="modal-back" id="settingsModal"><div class="modal"><h3>Connect Make.com</h3><p>Enter the webhook URL for your separate DentFlow Dashboard API scenario. Your access key stays in this browser tab and is not written into this HTML file.</p>
+  <div class="field"><label for="webhookUrl">Dashboard API webhook URL</label><input id="webhookUrl" type="url" placeholder="https://hook....make.com/..." autocomplete="off"></div>
+  <div class="field"><label for="accessKey">Dashboard access key</label><input id="accessKey" type="password" placeholder="Enter the key configured in Make.com" autocomplete="new-password"></div>
+  <div class="notice">Do not paste this HTML, webhook URL, access key, patient data, phone numbers, or Google IDs into a public GitHub repository.</div>
+  <div class="modal-actions"><button class="btn" id="cancelSettings">Cancel</button><button class="btn primary" id="saveSettings">Save &amp; Connect</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const state={webhook:'',key:'',data:null};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3200)}
+function banner(msg,type=''){const b=$('banner');b.textContent=msg;b.className='notice '+type}
+function status(connected){$('connectionText').textContent=connected?'Connected to Make':'Not connected';document.querySelector('.dot').style.background=connected?'var(--green)':'var(--amber)'}
+function fmtDate(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
+function pill(v){let s=String(v??'Unknown'),k=/urgent|emergency|open/i.test(s)?'red':/confirm|resolved|sent|complete|active/i.test(s)?'green':/pending|due|waiting/i.test(s)?'amber':'gray';return `<span class="pill ${k}">${esc(s)}</span>`}
+function initials(n){return String(n||'Patient').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+function patientCell(p){return `<div class="patient"><span class="avatar">${esc(initials(p.full_name||p.name))}</span><span>${esc(p.full_name||p.name||'Patient')}</span></div>`}
+function rows(id,arr,cols,empty){$(id).innerHTML=arr?.length?arr.map(x=>cols(x)).join(''):`<tr><td colspan="${empty[0]}" class="empty">${esc(empty[1])}</td></tr>`}
+function shape(raw){
+ if(!raw||!raw.valueRanges)throw new Error('The clinic data service returned an unexpected response.');
+ const table=i=>{const v=raw.valueRanges[i]?.values||[];const head=v[0]||[];return v.slice(1).filter(r=>r.some(c=>c!=='')).map(r=>Object.fromEntries(head.map((k,j)=>[String(k).trim(),r[j]??''])))};
+ const [ap,pt,hd,fu,cv,tc,sv,dr]=[0,1,2,3,4,5,6,7].map(table);
+ const by=(list,key)=>Object.fromEntries(list.map(x=>[x[key],x]));
+ const P=by(pt,'patient_id'),W=by(pt,'channel_user_id'),C=by(tc,'case_id'),S=by(sv,'service_id'),D=by(dr,'doctor_id');
+ const who=id=>(P[id]||W[id]||{}).full_name||id||'Patient';
+ const caseOf=id=>tc.filter(c=>c.patient_id===id).pop()||{};
+ const yes=v=>/^(yes|true)$/i.test(String(v).trim());
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date());
+ const appointments=ap.map(a=>{const c=C[a.case_id]||caseOf(a.patient_id);return {...a,contact:[(P[a.patient_id]||{}).phone,(P[a.patient_id]||{}).email].filter(Boolean).join(', '),full_name:who(a.patient_id),service_name:(S[c.service_id]||{}).service_name||'',doctor_name:(D[a.doctor_id]||{}).name||'',is_today:String(a.start_time).slice(0,10)===day}}).filter(a=>String(a.start_time).slice(0,10)>=day||/^(booked|no_show|follow_up)$/i.test(a.status)).sort((a,b)=>String(a.start_time).localeCompare(String(b.start_time)));
+ const handoffs=hd.map(x=>({...x,patient_name:who(x.patient_id)})).filter(x=>!/resolved/i.test(x.status)).reverse();
+ const patients=Object.values(P).map(p=>{const c=caseOf(p.patient_id);return {...p,treatment_summary:c.treatment_summary,case_status:c.case_status,consent_followup:yes(p.consent_followup),opt_out:yes(p.opt_out)}});
+ const followups=fu.map(f=>{const p=P[f.patient_id]||{};return {...f,patient_name:who(f.patient_id),consent_followup:yes(p.consent_followup)&&!yes(p.opt_out)}});
+ const conversations=cv.slice(-100).reverse().map(m=>({...m,patient_name:who(m.patient_id)}));
+ const summary={today_appointments:appointments.filter(a=>a.is_today).length,urgent_cases:handoffs.filter(x=>/urgent|emergency/i.test(x.urgency)).length,pending_staff_cases:handoffs.length,followups_due:followups.filter(f=>/^pending$/i.test(f.status)&&String(f.due_date).slice(0,10)<=day).length};
+ return {appointments,handoffs,patients,followups,conversations,summary};
+}
+function render(d){
+ state.data=d||{};const s=d.summary||{};
+ $('mAppointments').textContent=s.today_appointments??(d.appointments||[]).filter(x=>x.is_today).length;
+ $('mUrgent').textContent=s.urgent_cases??(d.handoffs||[]).filter(x=>/urgent|emergency/i.test(x.urgency)).length;
+ $('mPending').textContent=s.pending_staff_cases??(d.handoffs||[]).filter(x=>/pending|open/i.test(x.status)).length;
+ $('mFollowups').textContent=s.followups_due??(d.followups||[]).filter(x=>/due|pending/i.test(x.status)).length;
+ const today=(d.appointments||[]).filter(x=>x.is_today);
+ const appt=x=>`<tr><td>${patientCell(x)}</td><td>${esc(x.time||fmtDate(x.start_time))}</td><td>${esc(x.service||x.service_name||'—')}</td><td>${pill(x.status)}</td></tr>`;
+ rows('overviewAppointments',today.slice(0,8),appt,[4,'No appointments for today.']);
+ rows('upcomingTable',(d.appointments||[]).filter(x=>!x.is_today).slice(0,8),x=>`<tr><td>${patientCell(x)}</td><td>${fmtDate(x.start_time)}</td><td>${esc(x.service||x.service_name||'—')}</td><td>${pill(x.status)}</td></tr>`,[4,'No upcoming appointments.']);
+ const urg=(d.handoffs||[]).filter(x=>/urgent|emergency/i.test(x.urgency));
+ $('urgentCount').textContent=`${urg.length} urgent`;
+ $('overviewCases').innerHTML=urg.length?urg.slice(0,5).map(x=>`<div class="case"><div class="case-mark">!</div><div><b>${esc(x.patient_name||x.full_name||'Patient concern')}</b><small>${esc(x.reason||'Staff review required')} · ${esc(x.urgency||'Urgent')}</small></div></div>`).join(''):'<div class="empty">No urgent cases currently reported.</div>';
+ rows('appointmentsTable',d.appointments||[],x=>`<tr><td>${patientCell(x)}</td><td>${fmtDate(x.start_time)}</td><td>${esc(x.service||x.service_name||'—')}</td><td>${esc(x.doctor_name||'—')}</td><td>${pill(x.status)}</td><td>${esc(x.contact||'—')}</td><td>${/^booked$/i.test(x.status)&&String(x.start_time).slice(0,10)<=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date())?`<button class="btn" data-att="ARRIVED" data-apt="${esc(x.appointment_id||Object.values(x)[0])}">Arrived</button> <button class="btn" data-att="NO_SHOW" data-apt="${esc(x.appointment_id||Object.values(x)[0])}">No-show</button>`:''} <button class="btn" data-att="FOLLOW_UP" data-apt="${esc(x.appointment_id||Object.values(x)[0])}">Follow-up</button></td></tr>`,[7,'No appointments returned.']);
+ rows('patientsTable',d.patients||[],x=>`<tr><td>${patientCell(x)}</td><td>${esc(x.email||x.phone||'—')}</td><td>${esc(x.treatment_summary||x.case_status||'—')}</td><td>${pill(x.consent_followup?'Allowed':'Not allowed')}</td><td>${pill(x.opt_out?'Opted out':'No')}</td></tr>`,[5,'No patient records returned.']);
+ rows('attentionTable',d.handoffs||[],x=>`<tr><td>${esc(x.patient_name||x.full_name||'Patient')}</td><td>${esc(x.reason||'—')}</td><td>${pill(x.urgency)}</td><td>${fmtDate(x.created_at)}</td><td>${pill(x.status)}</td><td><button class="btn" data-resolve="${esc(x.handoff_id||'')}">Mark resolved</button></td></tr>`,[6,'No staff cases returned.']);
+ rows('followupsTable',d.followups||[],x=>`<tr><td>${esc(x.patient_name||x.full_name||'Patient')}</td><td>${fmtDate(x.due_date)}</td><td>${esc(x.attempt_count??0)}</td><td>${fmtDate(x.last_sent_at)}</td><td>${pill(x.status)}</td><td>${pill(x.consent_followup?'Allowed':'Not allowed')}</td></tr>`,[6,'No follow-up tasks returned.']);
+ rows('conversationsTable',d.conversations||[],x=>`<tr><td>${fmtDate(x.timestamp)}</td><td>${esc(x.patient_name||'Patient')}</td><td>${esc(x.direction||'—')}</td><td>${esc(x.intent||'—')}</td><td style="white-space:normal;min-width:240px">${esc(x.message_text||'')}</td></tr>`,[5,'No conversation records returned.']);
+}
+async function api(action,payload={}){
+ if(!state.webhook||!state.key)throw new Error('Connect your Make.com webhook and access key first.');
+ const r=await fetch(state.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:state.key,action,...payload})});
+ if(!r.ok)throw new Error(`Make API returned HTTP ${r.status}.`);
+ const j=await r.json();if(j.success===false)throw new Error(j.message||'Make API reported an error.');return j.data??j;
+}
+async function refresh(){if(!state.webhook){banner('Preview mode. Connect your Make.com Dashboard API scenario to load live clinic data.');return}
+ $('refreshBtn').disabled=true;$('refreshBtn').textContent='Loading…';try{const d=await api('dashboard_data');render(shape(d));status(true);banner('Clinic data is up to date.','ok')}catch(e){status(false);banner('Connection error: '+e.message,'error');toast(e.message)}finally{$('refreshBtn').disabled=false;$('refreshBtn').textContent='↻ Refresh'}}
+$('settingsBtn').onclick=()=>{$('webhookUrl').value=state.webhook;$('accessKey').value=state.key;$('settingsModal').classList.add('show')};
+$('cancelSettings').onclick=()=> $('settingsModal').classList.remove('show');
+$('saveSettings').onclick=()=>{state.webhook=$('webhookUrl').value.trim();state.key=$('accessKey').value.trim();$('settingsModal').classList.remove('show');refresh()};
+$('refreshBtn').onclick=refresh;
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));$('pageTitle').textContent=b.textContent.replace(/^[^A-Za-z]+/,'').trim()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-att]');if(!b)return;if(!confirm({NO_SHOW:'Mark as no-show and email the patient?',FOLLOW_UP:'Send a follow-up email to this patient?'}[b.dataset.att]||'Mark as arrived?'))return;try{await api('mark_attendance',{appointment_id:b.dataset.apt,status:b.dataset.att});toast('Saved. Refreshing…');refresh()}catch(err){toast(err.message)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const id=b.dataset.resolve;if(!id)return toast('Missing handoff ID.');if(!confirm('Mark this staff case as resolved?'))return;try{await api('resolve_case',{handoff_id:id});toast('Resolve request sent. Refreshing…');refresh()}catch(err){toast(err.message)}});
+function filterTable(inputId,tableId){$(inputId)?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();$(tableId).querySelectorAll('tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')})}
+filterTable('appointmentSearch','appointmentsTable');filterTable('patientSearch','patientsTable');filterTable('conversationSearch','conversationsTable');
+status(false);
+</script>
+<p style="position:fixed;right:14px;bottom:8px;font-size:11px;opacity:.6">Designed and built by Hassan Haider</p>
+</body></html>
